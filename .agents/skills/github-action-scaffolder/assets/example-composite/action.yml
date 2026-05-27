@@ -1,0 +1,36 @@
+name: 'Hello Composite'
+description: 'Greets a name and reports the time, demonstrating INPUT_ injection and GITHUB_OUTPUT capture.'
+author: 'example'
+inputs:
+  who-to-greet:
+    description: 'Who to greet'
+    required: true
+    default: 'World'
+  excited:
+    description: 'Add an exclamation mark'
+    required: false
+    default: 'false'
+  shout-count:
+    description: 'How many times to repeat the greeting'
+    required: false
+    default: '1'
+outputs:
+  greeting:
+    description: 'The rendered greeting'
+    value: ${{ steps.greet.outputs.greeting }}
+  time:
+    description: 'The time the greeting was generated'
+    value: ${{ steps.greet.outputs.time }}
+runs:
+  using: 'composite'
+  steps:
+    - id: greet
+      shell: bash
+      run: |
+        # GitHub keeps hyphens in INPUT_ names (only spaces become _), and
+        # hyphenated env vars cannot be read with $VAR in bash, so use printenv.
+        who="$(printenv 'INPUT_WHO-TO-GREET')"
+        suffix=""
+        if [ "$(printenv INPUT_EXCITED)" = "true" ]; then suffix="!"; fi
+        echo "greeting=Hello, ${who}${suffix}" >> "$GITHUB_OUTPUT"
+        echo "time=$(date +%s)" >> "$GITHUB_OUTPUT"

@@ -1,0 +1,5 @@
+.claude/skills/agent-skill-kit-*
+.claude/skills/claude-symlink-agent-individual-skills
+.claude/skills/skill-autofix-spec
+.claude/skills/skill-repo-readme
+.claude/skills/skills-lock-gitignore-prune
